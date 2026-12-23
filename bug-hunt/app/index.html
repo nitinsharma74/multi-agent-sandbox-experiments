@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Expense Tracker</h1>
+
+    <form id="expense-form" class="expense-form" novalidate>
+      <div class="form-row">
+        <div class="field field-description">
+          <label for="description-input">Description</label>
+          <input id="description-input" type="text" placeholder="e.g. Coffee" autocomplete="off">
+        </div>
+        <div class="field field-amount">
+          <label for="amount-input">Amount</label>
+          <input id="amount-input" type="number" step="0.01" min="0" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field field-date">
+          <label for="date-input">Date</label>
+          <input id="date-input" type="date">
+        </div>
+        <div class="field field-category">
+          <label for="category-input">Category</label>
+          <select id="category-input"></select>
+        </div>
+        <div class="form-buttons">
+          <button id="cancel-button" type="button" class="secondary-button" hidden>Cancel</button>
+          <button id="add-button" type="submit" class="primary-button">Add expense</button>
+        </div>
+      </div>
+    </form>
+
+    <p id="error-message" class="error-message" role="alert"></p>
+
+    <div class="filter-row">
+      <label for="month-filter">Month</label>
+      <select id="month-filter">
+        <option value="">All months</option>
+      </select>
+    </div>
+
+    <p id="empty-message" class="empty-message">No expenses yet.</p>
+    <ul id="expense-list" class="expense-list"></ul>
+
+    <h2 class="section-title">Totals by category</h2>
+    <ul id="category-totals" class="category-totals"></ul>
+
+    <div class="total">
+      <span class="total-label">Total</span>
+      <span id="total-amount" class="total-amount">$0.00</span>
+    </div>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+PASS validateExpense accepts valid input
+PASS validateExpense rejects empty description
+PASS validateExpense rejects whitespace-only description
+PASS validateExpense rejects zero amount
+PASS validateExpense rejects negative amount
+PASS validateExpense rejects NaN amount
+PASS validateExpense rejects Infinity amount
+PASS validateExpense returns description message when both are wrong
+PASS generateId returns a non-empty string
+PASS generateId returns unique values
+PASS createExpense trims description and rounds amount
+PASS createExpense gives each expense a different id
+PASS addExpense appends without mutating input
+PASS deleteExpense removes matching id without mutating input
+PASS deleteExpense with missing id returns an unchanged copy
+PASS calculateTotal of empty array is 0
+PASS calculateTotal sums amounts
+PASS calculateTotal handles 0.1 + 0.2 rounding to 0.3
+PASS formatAmount(0) is "$0.00"
+PASS formatAmount(12.5) is "$12.50"
+PASS formatAmount(1234.567) is "$1234.57"
+PASS validateDate accepts a real calendar date
+PASS validateDate rejects malformed or impossible dates
+PASS validateCategory accepts known categories only
+PASS todayISO returns a valid YYYY-MM-DD string
+PASS monthOf returns YYYY-MM for a date
+PASS createExpense stores given date and category
+PASS createExpense defaults to today and Other
+PASS updateExpense changes only the target expense and keeps its id
+PASS updateExpense keeps fields that are not in changes
+PASS filterByMonth with empty month returns all expenses
+PASS filterByMonth keeps only the chosen month, across years
+PASS listMonths returns distinct months, newest first
+PASS calculateTotalsByCategory sums each category and includes zeros
+PASS calculateTotalsByCategory of empty list is all zeros
+PASS calculateTotalsByCategory rounds sums to cents
+Summary: 36 passed, 0 failed
