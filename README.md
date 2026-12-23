@@ -18,6 +18,7 @@ The exact prompt used is in each experiment's README.
 | Folder | Objective | Team |
 | --- | --- | --- |
 | [expense-tracker](expense-tracker/README.md) | Build a small expense tracker that runs in the browser | 3 Claude Haiku agents |
+| [bug-hunt](bug-hunt/README.md) | Plant bugs in an app, then debate and agree on the causes | 1 Claude Haiku agent plants, 3 others hunt |
 
 ## How an experiment works
 1. Build a Docker image with Claude Code in it.
@@ -25,6 +26,8 @@ The exact prompt used is in each experiment's README.
 3. Give the team its objective, roles and rules.
 4. Copy the result into the experiment's folder in this repo.
 5. Check the result, then delete the container.
+
+The bug hunt uses two containers, so the hunters cannot see the answers.
 
 Each experiment's README has the exact commands.
 

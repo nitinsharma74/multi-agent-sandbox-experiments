@@ -1,0 +1,12 @@
+const path = require('path');
+const { build } = require('./harness.js');
+const file = process.argv[2];
+const app = build(file, path.join(__dirname, 'logic.js'));
+app.addExpense('Bus', 2, '2026-03-15', 'Transport');
+app.addExpense('Rent', 900, '2026-02-15', 'Housing');
+app.addExpense('Coffee', 3.5, '2026-03-10', 'Food');
+app.setMonth('2026-02');
+app.clickEdit('Rent');
+app.el('amount-input').value = '950';
+app.fire(app.el('expense-form'), 'submit', { preventDefault() {} });
+console.log('Edit Rent to 950 -> stored:', app.saved().map(e => e.description + ' ' + e.amount + ' ' + e.category).join(' | '));
